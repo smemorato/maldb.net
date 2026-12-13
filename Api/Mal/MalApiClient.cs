@@ -99,7 +99,7 @@ public class MalApiClient : IMalApiClient
     {
         string fields = "list_status{tags}";
         
-        string url = $"users/{username}/animelist?limit={limit}&offset={offset}&fields={fields}&status={status}&sort={sort}";
+        string url = $"users/{username}/animelist?limit={limit}&offset={offset}&fields={fields}&status={status}&sort=anime_start_date&&nsfw=1";
         return GetAsync<UserAnimeListDto>(url);
     }
 

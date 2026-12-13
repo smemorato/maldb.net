@@ -70,6 +70,11 @@ public class UserListImporter
             {
                 var id = item.Node.Id;
 
+                if (id == 50869)
+                {
+                    Console.WriteLine("WTF!!!");
+                }
+
                 // Load anime + rankings
                 var userListEntry = await _db.UserList
                     .Include(ul => ul.Anime)

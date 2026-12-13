@@ -22,6 +22,7 @@ public class MyDbContext: DbContext
     public DbSet<AnimeRecommendation> AnimeRecommendations { get; set; }
     public DbSet<AnimeReview> AnimeReviews { get; set; }
     public DbSet<AnimeEpisode> AnimeEpisodes { get; set; }
+    public DbSet<AnimeScoreDistribution> AnimeScoresDistribution { get; set; }
     public DbSet<AnimeRelation> AnimeRelations { get; set; }
     public DbSet<User> Users { get; set; }
     public DbSet<UserList> UserList { get; set; }
@@ -98,6 +99,20 @@ public class MyDbContext: DbContext
             
             entity.HasOne(r => r.Anime)
             .WithMany( a => a.AnimeEpisodes)
+            .HasForeignKey(r => r.AnimeId)
+            .OnDelete(DeleteBehavior.Cascade);
+            
+        });
+
+        modelBuilder.Entity<AnimeScoreDistribution>(entity =>
+        {
+            entity.HasKey(p => p.Id);
+
+            entity.HasIndex(e => new { e.AnimeId, e.Score })
+                .IsUnique();
+            
+            entity.HasOne(r => r.Anime)
+            .WithMany( a => a.AnimeScoreDistribution)
             .HasForeignKey(r => r.AnimeId)
             .OnDelete(DeleteBehavior.Cascade);
             

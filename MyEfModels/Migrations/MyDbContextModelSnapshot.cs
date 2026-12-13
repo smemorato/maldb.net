@@ -476,6 +476,37 @@ namespace MyEfModels.Migrations
                     b.ToTable("AnimeReviews");
                 });
 
+            modelBuilder.Entity("MyEfModels.Entities.AnimeScoreDistribution", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Aired")
+                        .HasColumnType("text");
+
+                    b.Property<int>("AnimeId")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal?>("Percentage")
+                        .HasColumnType("numeric");
+
+                    b.Property<int>("Score")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Votes")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AnimeId", "Score")
+                        .IsUnique();
+
+                    b.ToTable("AnimeScoresDistribution");
+                });
+
             modelBuilder.Entity("MyEfModels.Entities.AnimeStaff", b =>
                 {
                     b.Property<int>("Id")
@@ -920,6 +951,17 @@ namespace MyEfModels.Migrations
                     b.Navigation("Anime");
                 });
 
+            modelBuilder.Entity("MyEfModels.Entities.AnimeScoreDistribution", b =>
+                {
+                    b.HasOne("MyEfModels.Entities.Anime", "Anime")
+                        .WithMany("AnimeScoreDistribution")
+                        .HasForeignKey("AnimeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Anime");
+                });
+
             modelBuilder.Entity("MyEfModels.Entities.AnimeStaff", b =>
                 {
                     b.HasOne("MyEfModels.Entities.Anime", "Anime")
@@ -980,6 +1022,8 @@ namespace MyEfModels.Migrations
                     b.Navigation("AnimeGenres");
 
                     b.Navigation("AnimeReviews");
+
+                    b.Navigation("AnimeScoreDistribution");
 
                     b.Navigation("AnimeThemes");
 

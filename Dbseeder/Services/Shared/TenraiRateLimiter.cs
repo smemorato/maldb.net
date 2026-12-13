@@ -5,7 +5,7 @@ public class TenraiRateLimiter
     private readonly int _intervalMs;
     private DateTime _nextRequestTime;
 
-    public TenraiRateLimiter(int intervalMs = 1000)
+    public TenraiRateLimiter(int intervalMs = 500)
     {
         _intervalMs = intervalMs;
         _nextRequestTime = DateTime.UtcNow;

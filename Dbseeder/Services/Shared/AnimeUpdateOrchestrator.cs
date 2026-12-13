@@ -18,7 +18,7 @@ public class AnimeUpdateOrchestrator
     /// Runs an update pipeline for a list of anime IDs using a specific updater.
     /// </summary>
     public async Task RunAsync<TDto>(
-        List<int> ids,
+        HashSet<int> ids,
         IAnimeUpdater<TDto> updater)
     {
         foreach (var id in ids)

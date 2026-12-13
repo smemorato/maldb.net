@@ -58,7 +58,7 @@ public class Anime
 
     public ICollection<AnimeReview> AnimeReviews { get; set; }  = new List<AnimeReview> {};
     public ICollection<AnimeEpisode> AnimeEpisodes { get; set; }  = new List<AnimeEpisode> {};
-
+    public ICollection<AnimeScoreDistribution> AnimeScoreDistribution { get; set; }  = new List<AnimeScoreDistribution> {};
 
     public ICollection<UserList> UserLists { get; set; } = new List<UserList>();
     public ICollection<AnimeStaff> Staff { get; set; } = new List<AnimeStaff>();
